@@ -166,7 +166,7 @@ docker compose exec proxy wget -qO- http://api:3000/api/health
 docker compose exec proxy nc -zv -w 3 db 5432
 
 # 6) La API no tiene salida a internet (red interna): FALLA
-docker compose exec api wget -qO- -T 5 https://example.com
+docker compose exec api wget -qO- -T 5 [https://example.com](https://example.com)
 ```
 
 Resultado esperado:
@@ -309,6 +309,48 @@ docker compose down -v     # además borra el volumen: la base vuelve a los dato
 ```
 
 `down -v` borra la base de datos. En producción, esa letra es un incidente.
+
+## Parte H · Respaldo y restauración de PostgreSQL (10 min)
+
+Dado que el contenedor `db` está aislado en la red `datos` y no expone el puerto `5432` al exterior, los respaldos se ejecutan directamente mediante `docker compose exec`.
+
+> Consulte en su archivo `.env` (o `.env.example`) los valores configurados para usuario y base de datos (`<DB_USER>` y `<DB_NAME>`, por defecto suelen ser `postgres` y `reservaya`).
+
+### 1. Generar un respaldo (`pg_dump`)
+
+Con los contenedores corriendo (`docker compose ps`), genere el respaldo usando la bandera `-T` para evitar caracteres de control de terminal en el archivo:
+
+```bash
+# Opción A: respaldo en SQL plano (legible en texto)
+docker compose exec -T db pg_dump -U <DB_USER> -d <DB_NAME> > respaldo_reservaya.sql
+
+# Opción B: respaldo binario comprimido (recomendado para producción)
+docker compose exec -T db pg_dump -U <DB_USER> -Fc -d <DB_NAME> > respaldo_reservaya.dump
+```
+
+Guarde los archivos de respaldo fuera del repositorio o agréguelos a `.gitignore` (`*.dump`, `respaldo_*.sql`) para no subir volcados de datos a GitHub.
+
+### 2. Simular pérdida y restaurar (`psql` / `pg_restore`)
+
+Para comprobar que el respaldo funciona tras borrar el volumen (`docker compose down -v && docker compose up -d`):
+
+```bash
+# Si generó respaldo SQL plano (.sql):
+docker compose exec -T db psql -U <DB_USER> -d <DB_NAME> < respaldo_reservaya.sql
+
+# Si generó respaldo binario (.dump):
+docker compose exec -T db pg_restore -U <DB_USER> -d <DB_NAME> --clean --if-exists < respaldo_reservaya.dump
+```
+
+### 3. Verificar la restauración
+
+Confirme que las tablas y los registros creados volvieron a estar disponibles:
+
+```bash
+docker compose exec db psql -U <DB_USER> -d <DB_NAME> -c "\dt"
+```
+
+Recargue **http://localhost:8080** y verifique que las reservas registradas antes del borrado aparecen nuevamente en la lista.
 
 ---
 
