@@ -1,4 +1,4 @@
-# Version 4 - La decente: multi-stage, usuario no root y verificacion de salud.
+# Imagen de la API: multi-stage, usuario sin privilegios y verificacion de salud.
 
 # ---------- Etapa 1: dependencias ----------
 FROM node:24-alpine AS dependencias
@@ -10,19 +10,12 @@ RUN npm ci --omit=dev
 FROM node:24-alpine
 ENV NODE_ENV=production
 WORKDIR /app
-
-# Usuario sin privilegios
 RUN addgroup -S app && adduser -S app -G app
-
-# Se copia como dueno "app" ANTES de cambiar de usuario
 COPY --from=dependencias --chown=app:app /app/node_modules ./node_modules
 COPY --chown=app:app package.json ./
 COPY --chown=app:app src ./src
-
 USER app
 EXPOSE 3000
-
-HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-    CMD wget -qO- http://localhost:3000/health || exit 1
-
+HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
+  CMD wget -qO- http://localhost:3000/health || exit 1
 CMD ["node", "src/index.js"]

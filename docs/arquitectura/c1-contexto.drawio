@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="lZ4WYbBpMIbOLutRV5tr">
+    <mxGraphModel dx="1447" dy="782" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;\n%%{init: {\&quot;flowchart\&quot;: {\&quot;nodeSpacing\&quot;: 100, \&quot;rankSpacing\&quot;: 110}}}%%\nflowchart TD\n    Cliente[\&quot;Cliente&lt;br/&gt;[Persona]\&quot;]\n    Admin[\&quot;Administrador de sede&lt;br/&gt;[Persona]\&quot;]\n\n    ReservaYA[\&quot;ReservaYA&lt;br/&gt;[Sistema de software web]&lt;br/&gt;&lt;br/&gt;Gestiona reservas de&lt;br/&gt;canchas y espacios\&quot;]\n\n    Cliente --&gt;|\&quot;Consulta disponibilidad&lt;br/&gt;y realiza reservas&lt;br/&gt;[HTTP]\&quot;| ReservaYA\n\n    Admin --&gt;|\&quot;Consulta espacios&lt;br/&gt;y reservas registradas&lt;br/&gt;[HTTP]\&quot;| ReservaYA\n\n    classDef persona fill:#08427b,color:#fff,stroke:#052e56\n    classDef sistema fill:#1168bd,color:#fff,stroke:#0b4884\n\n    class Cliente,Admin persona\n    class ReservaYA sistema\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="4D5IXAKC-AKttxiwY7on-57">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Cliente&#xa;[Persona]" mermaidId="n:Cliente" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#08427b;strokeColor=#052e56;fontColor=#fff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Cliente&#xa;[Persona]" id="4D5IXAKC-AKttxiwY7on-58">
+          <mxCell parent="4D5IXAKC-AKttxiwY7on-57" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#08427b;strokeColor=#052e56;fontColor=#fff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="30" y="390" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Administrador de sede&#xa;[Persona]" mermaidId="n:Admin" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#08427b;strokeColor=#052e56;fontColor=#fff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Administrador de sede&#xa;[Persona]" id="4D5IXAKC-AKttxiwY7on-59">
+          <mxCell parent="4D5IXAKC-AKttxiwY7on-57" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#08427b;strokeColor=#052e56;fontColor=#fff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="222" y="370" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="ReservaYA&#xa;[Sistema de software web]&#xa;&#xa;Gestiona reservas de&#xa;canchas y espacios" mermaidId="n:ReservaYA" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#1168bd;strokeColor=#0b4884;fontColor=#fff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="ReservaYA&#xa;[Sistema de software web]&#xa;&#xa;Gestiona reservas de&#xa;canchas y espacios" id="4D5IXAKC-AKttxiwY7on-60">
+          <mxCell parent="4D5IXAKC-AKttxiwY7on-57" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#1168bd;strokeColor=#0b4884;fontColor=#fff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="126" y="600" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Consulta disponibilidad&#xa;y realiza reservas&#xa;[HTTP]" mermaidId="e:Cliente-&gt;ReservaYA#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Consulta disponibilidad&#xa;y realiza reservas&#xa;[HTTP]" id="4D5IXAKC-AKttxiwY7on-61">
+          <mxCell edge="1" parent="4D5IXAKC-AKttxiwY7on-57" source="4D5IXAKC-AKttxiwY7on-58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="4D5IXAKC-AKttxiwY7on-60">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="106" y="580" />
+                <mxPoint x="180" y="580" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Consulta espacios&#xa;y reservas registradas&#xa;[HTTP]" mermaidId="e:Admin-&gt;ReservaYA#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Consulta espacios&#xa;y reservas registradas&#xa;[HTTP]" id="4D5IXAKC-AKttxiwY7on-62">
+          <mxCell edge="1" parent="4D5IXAKC-AKttxiwY7on-57" source="4D5IXAKC-AKttxiwY7on-59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="4D5IXAKC-AKttxiwY7on-60">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="298" y="580" />
+                <mxPoint x="224" y="580" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
