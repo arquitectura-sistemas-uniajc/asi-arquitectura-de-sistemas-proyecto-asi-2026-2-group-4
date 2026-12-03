@@ -1,0 +1,25 @@
+{
+  "grupo": 7,
+  "slug": "reservaya",
+  "nombre": "ReservaYa",
+  "dominio": "Reserva de canchas y espacios",
+  "lema": "Reservar la cancha en dos clics, sin pagar alta disponibilidad de más.",
+  "color": "#2a9d55",
+  "recurso": {
+    "plural": "Espacios",
+    "singular": "Espacio",
+    "nombre": "Espacio",
+    "detalle": "Uso y sede",
+    "categoria": "Deporte",
+    "cantidad": "Turnos libres hoy"
+  },
+  "accion": {
+    "boton": "Reservar",
+    "plural": "Reservas",
+    "persona": "Responsable",
+    "modo": "descontar",
+    "unico": false,
+    "anonimo": false,
+    "monto": null
+  }
+}
